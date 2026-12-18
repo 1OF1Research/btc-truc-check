@@ -1,0 +1,35 @@
+tx 47176de250311916df949292dbd87ad72e1f1a6594bccc044f41111af4c3467b
+  NOTE vsize 70 vB, 1 inputs, 1 outputs, sigops 0 (complete), sigop-adjusted vsize 70 vB, witness absent
+  NOTE rule 1: TRUC signals replaceability even without BIP125
+  NOTE also signals BIP125 replaceability via sequence
+  NOTCHECKED rule 6: package feerate / min-relay treatment needs prevout amounts and fees — not checkable from raw transactions alone
+tx 5f31b7a6905b7c9f4b4cf946859eeaac0ca8fcbfb04cf15a43034c2e73fc89c4
+  NOTE vsize 70 vB, 1 inputs, 1 outputs, sigops 0 (complete), sigop-adjusted vsize 70 vB, witness absent
+  NOTE rule 1: TRUC signals replaceability even without BIP125
+  NOTE also signals BIP125 replaceability via sequence
+  NOTCHECKED rule 6: package feerate / min-relay treatment needs prevout amounts and fees — not checkable from raw transactions alone
+VIOLATIONS 0
+exit=0
+tx 47176de250311916df949292dbd87ad72e1f1a6594bccc044f41111af4c3467b
+  NOTE vsize 70 vB, 1 inputs, 1 outputs, sigops 0 (complete), sigop-adjusted vsize 70 vB, witness absent
+  NOTE rule 1: TRUC signals replaceability even without BIP125
+  NOTE also signals BIP125 replaceability via sequence
+  VIOLATION rule 3: 3 unconfirmed descendants in package (limit 1)
+  NOTCHECKED rule 6: package feerate / min-relay treatment needs prevout amounts and fees — not checkable from raw transactions alone
+tx a8c07fffe1c42133adaef7a4ab22022e603e4f6254d3cb0b5eec12325c676e8e
+  NOTE vsize 70 vB, 1 inputs, 1 outputs, sigops 0 (complete), sigop-adjusted vsize 70 vB, witness absent
+  VIOLATION rule 2: non-TRUC transaction descends from unconfirmed TRUC ancestor 47176de250311916df949292dbd87ad72e1f1a6594bccc044f41111af4c3467b
+  NOTE not a TRUC transaction (version 2); BIP 431 rules do not apply to it directly
+tx 5f31b7a6905b7c9f4b4cf946859eeaac0ca8fcbfb04cf15a43034c2e73fc89c4
+  NOTE vsize 70 vB, 1 inputs, 1 outputs, sigops 0 (complete), sigop-adjusted vsize 70 vB, witness absent
+  NOTE rule 1: TRUC signals replaceability even without BIP125
+  NOTE also signals BIP125 replaceability via sequence
+  NOTCHECKED rule 6: package feerate / min-relay treatment needs prevout amounts and fees — not checkable from raw transactions alone
+tx 5b2d602610247ad04da68c0abbefc630363b9454f04efbee1315c22c32a70dca
+  NOTE vsize 70 vB, 1 inputs, 1 outputs, sigops 0 (complete), sigop-adjusted vsize 70 vB, witness absent
+  NOTE rule 1: TRUC signals replaceability even without BIP125
+  NOTE also signals BIP125 replaceability via sequence
+  VIOLATION rule 3: 2 unconfirmed ancestors in package (limit 1)
+  NOTCHECKED rule 6: package feerate / min-relay treatment needs prevout amounts and fees — not checkable from raw transactions alone
+VIOLATIONS 3
+exit=1

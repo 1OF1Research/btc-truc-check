@@ -1,0 +1,76 @@
+# btc-truc-check --package tests-fixtures/package-ok.txt
+tx 47176de250311916df949292dbd87ad72e1f1a6594bccc044f41111af4c3467b
+  NOTE vsize 70 vB, 1 inputs, 1 outputs, sigops 0 (complete), sigop-adjusted vsize 70 vB, witness absent
+  NOTE rule 1: TRUC signals replaceability even without BIP125
+  NOTE also signals BIP125 replaceability via sequence
+  NOTCHECKED rule 6: package feerate / min-relay treatment needs prevout amounts and fees — not checkable from raw transactions alone
+tx 5f31b7a6905b7c9f4b4cf946859eeaac0ca8fcbfb04cf15a43034c2e73fc89c4
+  NOTE vsize 70 vB, 1 inputs, 1 outputs, sigops 0 (complete), sigop-adjusted vsize 70 vB, witness absent
+  NOTE rule 1: TRUC signals replaceability even without BIP125
+  NOTE also signals BIP125 replaceability via sequence
+  NOTCHECKED rule 6: package feerate / min-relay treatment needs prevout amounts and fees — not checkable from raw transactions alone
+VIOLATIONS 0
+exit=0
+# btc-truc-check --package tests-fixtures/package-bad.txt
+tx 47176de250311916df949292dbd87ad72e1f1a6594bccc044f41111af4c3467b
+  NOTE vsize 70 vB, 1 inputs, 1 outputs, sigops 0 (complete), sigop-adjusted vsize 70 vB, witness absent
+  NOTE rule 1: TRUC signals replaceability even without BIP125
+  NOTE also signals BIP125 replaceability via sequence
+  VIOLATION rule 3: 3 unconfirmed descendants in package (limit 1)
+  NOTCHECKED rule 6: package feerate / min-relay treatment needs prevout amounts and fees — not checkable from raw transactions alone
+tx a8c07fffe1c42133adaef7a4ab22022e603e4f6254d3cb0b5eec12325c676e8e
+  NOTE vsize 70 vB, 1 inputs, 1 outputs, sigops 0 (complete), sigop-adjusted vsize 70 vB, witness absent
+  VIOLATION rule 2: non-TRUC transaction descends from unconfirmed TRUC ancestor 47176de250311916df949292dbd87ad72e1f1a6594bccc044f41111af4c3467b
+  NOTE not a TRUC transaction (version 2); BIP 431 rules do not apply to it directly
+tx 5f31b7a6905b7c9f4b4cf946859eeaac0ca8fcbfb04cf15a43034c2e73fc89c4
+  NOTE vsize 70 vB, 1 inputs, 1 outputs, sigops 0 (complete), sigop-adjusted vsize 70 vB, witness absent
+  NOTE rule 1: TRUC signals replaceability even without BIP125
+  NOTE also signals BIP125 replaceability via sequence
+  NOTCHECKED rule 6: package feerate / min-relay treatment needs prevout amounts and fees — not checkable from raw transactions alone
+tx 5b2d602610247ad04da68c0abbefc630363b9454f04efbee1315c22c32a70dca
+  NOTE vsize 70 vB, 1 inputs, 1 outputs, sigops 0 (complete), sigop-adjusted vsize 70 vB, witness absent
+  NOTE rule 1: TRUC signals replaceability even without BIP125
+  NOTE also signals BIP125 replaceability via sequence
+  VIOLATION rule 3: 2 unconfirmed ancestors in package (limit 1)
+  NOTCHECKED rule 6: package feerate / min-relay treatment needs prevout amounts and fees — not checkable from raw transactions alone
+VIOLATIONS 3
+exit=1
+# btc-truc-check --package tests-fixtures/package-fee-ok.txt --amounts tests-fixtures/package-fee-amounts.txt
+tx f190aaf74e0beb442948204176b962fb370e6c4fe3ce663fc3c657b61d12c773
+  NOTE vsize 70 vB, 1 inputs, 1 outputs, sigops 0 (complete), sigop-adjusted vsize 70 vB, witness absent
+  NOTE rule 1: TRUC signals replaceability even without BIP125
+  NOTE also signals BIP125 replaceability via sequence
+  NOTE rule 6: checked with supplied amounts — individual feerate 0.00 sat/vB is below the min relay feerate 1.00 sat/vB, but the package feerate 1.43 sat/vB (package fee 200 sats over 140 vB) meets it, as rule 6 permits
+tx f52e51c3c6c0404236e0f8f00a6080a3402ed283bcd991e6af7fd7df505f235e
+  NOTE vsize 70 vB, 1 inputs, 1 outputs, sigops 0 (complete), sigop-adjusted vsize 70 vB, witness absent
+  NOTE rule 1: TRUC signals replaceability even without BIP125
+  NOTE also signals BIP125 replaceability via sequence
+  NOTE rule 6: checked with supplied amounts — package feerate 1.43 sat/vB (package fee 200 sats over 140 vB) meets the min relay feerate 1.00 sat/vB
+VIOLATIONS 0
+exit=0
+# btc-truc-check --package tests-fixtures/package-fee-bad.txt --amounts tests-fixtures/package-fee-amounts.txt
+tx f190aaf74e0beb442948204176b962fb370e6c4fe3ce663fc3c657b61d12c773
+  NOTE vsize 70 vB, 1 inputs, 1 outputs, sigops 0 (complete), sigop-adjusted vsize 70 vB, witness absent
+  NOTE rule 1: TRUC signals replaceability even without BIP125
+  NOTE also signals BIP125 replaceability via sequence
+  VIOLATION rule 6: package feerate 0.36 sat/vB (package fee 50 sats over 140 vB) is below the min relay feerate 1.00 sat/vB
+tx 175753b2ca3dfe9786e194698fe4105ab522836e7f13d0d423a5261a0623576a
+  NOTE vsize 70 vB, 1 inputs, 1 outputs, sigops 0 (complete), sigop-adjusted vsize 70 vB, witness absent
+  NOTE rule 1: TRUC signals replaceability even without BIP125
+  NOTE also signals BIP125 replaceability via sequence
+  VIOLATION rule 6: package feerate 0.36 sat/vB (package fee 50 sats over 140 vB) is below the min relay feerate 1.00 sat/vB
+VIOLATIONS 2
+exit=1
+# btc-truc-check --package tests-fixtures/package-fee-ok.txt
+tx f190aaf74e0beb442948204176b962fb370e6c4fe3ce663fc3c657b61d12c773
+  NOTE vsize 70 vB, 1 inputs, 1 outputs, sigops 0 (complete), sigop-adjusted vsize 70 vB, witness absent
+  NOTE rule 1: TRUC signals replaceability even without BIP125
+  NOTE also signals BIP125 replaceability via sequence
+  NOTCHECKED rule 6: package feerate / min-relay treatment needs prevout amounts and fees — not checkable from raw transactions alone
+tx f52e51c3c6c0404236e0f8f00a6080a3402ed283bcd991e6af7fd7df505f235e
+  NOTE vsize 70 vB, 1 inputs, 1 outputs, sigops 0 (complete), sigop-adjusted vsize 70 vB, witness absent
+  NOTE rule 1: TRUC signals replaceability even without BIP125
+  NOTE also signals BIP125 replaceability via sequence
+  NOTCHECKED rule 6: package feerate / min-relay treatment needs prevout amounts and fees — not checkable from raw transactions alone
+VIOLATIONS 0
+exit=0
